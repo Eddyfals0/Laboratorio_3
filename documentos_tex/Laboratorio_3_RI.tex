@@ -1,0 +1,354 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[scaled]{helvet} 
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{graphicx}
+
+% Configuración de títulos de sección
+\titleformat{\section}{\large\bfseries\uppercase}{\thesection.}{1em}{}
+\renewcommand{\thesection}{\Roman{section}}
+
+% Configuración de código
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¡}{{!`}}1 {¿}{{?`}}1
+}
+
+\lstset{style=mystyle}
+
+% ==========================================
+% DATOS DE LA PRÁCTICA
+% ==========================================
+\title{\textbf{Laboratorio 3: Preprocesamiento de la Colección CACM}}
+\author{Guerra Eduardo, Arias Angélica, Niño Alan, y Briones Alfredo}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-1.3cm}
+\begin{center}
+    Benemérita Universidad Autónoma de Puebla \\
+    Recuperación de la Información \\
+    Fecha: 4 de febrero de 2026
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{Resumen:} En este laboratorio se abordó el preprocesamiento completo de la colección CACM (Communications of the ACM), una colección estándar utilizada en evaluación de sistemas de recuperación de información. Se descargó la colección CACM que incluye 3,204 documentos académicos y 64 consultas de prueba. Se implementó un sistema de extracción que estructura la información en archivos separados para documentos y consultas, seguido de un proceso de normalización que incluye limpieza de texto, tokenización, eliminación de caracteres especiales, conversión a minúsculas y aplicación del algoritmo Snowball Stemmer para la reducción morfológica de términos.
+
+\vspace{0.5cm}
+
+\textbf{Palabras clave:} CACM, Preprocesamiento, Snowball Stemmer, Normalización, Python, RI.
+
+\section{INTRODUCCIÓN}
+La recuperación de información requiere la transformación sistemática de colecciones documentales en representaciones estructuradas y normalizadas que permitan búsquedas eficientes. La colección CACM (Communications of the ACM) es un conjunto de datos clásico en el campo de la recuperación de información, compuesto por referencias bibliográficas de artículos publicados en la revista ACM entre 1958 y 1979. Esta colección incluye 3,204 documentos técnicos sobre ciencias de la computación y 64 consultas de prueba con relevancia conocida, lo que la convierte en un benchmark ideal para evaluar sistemas de RI.
+
+En esta práctica, aplicamos técnicas de preprocesamiento aprendidas en laboratorios previos, pero ahora escaladas a una colección real y de mayor tamaño. El proceso incluye la descarga y estructuración de datos, seguido de normalización léxica mediante el algoritmo Snowball Stemmer, que representa una evolución mejorada del clásico Porter Stemmer.
+
+\section{OBJETIVO Y PLANTEAMIENTO DEL PROBLEMA}
+El objetivo principal es preparar la colección CACM para su uso en sistemas de recuperación de información mediante:
+\begin{itemize}
+    \item Descarga y lectura del dataset CACM desde su repositorio oficial.
+    \item Extracción estructurada de documentos y consultas en formato procesable.
+    \item Aplicación de técnicas de preprocesamiento: tokenización, limpieza, normalización y stemming.
+    \item Generación de archivos de salida listos para indexación y búsqueda.
+\end{itemize}
+
+El desafío consiste en manejar un formato de datos específico (con etiquetas como .I, .T, .W, .B, etc.) y transformarlo en archivos de texto plano estructurados con el formato: ID | Título | Texto.
+
+\section{DESARROLLO EXPERIMENTAL}
+Para el desarrollo de la práctica se utilizó Python con las bibliotecas estándar para manejo de archivos y expresiones regulares, además de NLTK para el Snowball Stemmer.
+
+\subsection{Descarga de la colección CACM}
+La colección CACM se descargó del repositorio oficial. Esta incluye:
+\begin{itemize}
+    \item \texttt{cacm.all}: 3,204 documentos académicos con estructura etiquetada
+    \item \texttt{query.text}: 64 consultas de prueba
+\end{itemize}
+
+La estructura de los archivos CACM utiliza etiquetas específicas:
+\begin{itemize}
+    \item .I: Identificador del documento
+    \item .T: Título del documento
+    \item .W: Abstract o contenido textual
+    \item .B: Bibliografía
+    \item .A: Autor
+    \item .N: Notas
+    \item .X: Referencias cruzadas
+\end{itemize}
+
+\subsection{Extracción y estructuración de datos}
+Se implementó una función \texttt{procesar\_cacm\_all()} que lee el archivo original y extrae únicamente el ID, título (.T) y texto (.W) de cada documento, ignorando metadatos como autor, fecha o bibliografía.
+
+\begin{lstlisting}[language=Python, caption=Función de extracción de documentos]
+import os
+
+def procesar_cacm_all(input_path, output_path):
+    print(f"Procesando: {input_path}")
+    
+    # Lista para guardar los documentos procesados
+    documentos_procesados = []
+    
+    # Variables de estado
+    current_id = ""
+    current_title = []
+    current_text = []
+    reading_title = False
+    reading_text = False
+    
+    # Intentamos abrir con utf-8, si falla usamos latin-1
+    try:
+        with open(input_path, 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+    except UnicodeDecodeError:
+        with open(input_path, 'r', encoding='latin-1') as f:
+            lines = f.readlines()
+
+    for line in lines:
+        line = line.strip()
+        
+        # Detector de inicio de documento (.I)
+        if line.startswith('.I'):
+            if current_id:
+                titulo_limpio = " ".join(current_title).replace('|', '')
+                texto_limpio = " ".join(current_text).replace('|', '')
+                documentos_procesados.append(
+                    f"{current_id} | {titulo_limpio} | {texto_limpio}"
+                )
+            
+            current_id = line.split()[-1]
+            current_title = []
+            current_text = []
+            reading_title = False
+            reading_text = False
+            
+        elif line.startswith('.T'):
+            reading_title = True
+            reading_text = False
+            
+        elif line.startswith('.W'):
+            reading_text = True
+            reading_title = False
+            
+        elif line.startswith(('.B', '.A', '.N', '.X', '.K')):
+            reading_title = False
+            reading_text = False
+            
+        else:
+            if reading_title:
+                current_title.append(line)
+            elif reading_text:
+                current_text.append(line)
+
+    # Guardar el último documento
+    if current_id:
+        titulo_limpio = " ".join(current_title).replace('|', '')
+        texto_limpio = " ".join(current_text).replace('|', '')
+        documentos_procesados.append(
+            f"{current_id} | {titulo_limpio} | {texto_limpio}"
+        )
+
+    # Escribir archivo de salida
+    with open(output_path, 'w', encoding='utf-8') as f:
+        for doc in documentos_procesados:
+            f.write(doc + '\n')
+            
+    print(f"{output_path} Generado con {len(documentos_procesados)} documentos.")
+\end{lstlisting}
+
+\subsection{Ejecución para documentos y consultas}
+El script se ejecutó dos veces: una para procesar los documentos principales y otra para las consultas.
+
+\begin{lstlisting}[language=Python, caption=Procesamiento de documentos]
+# Para documentos
+ruta_cacm = 'cacm/cacm.all'
+ruta_salida = 'documentos.txt'
+procesar_cacm_all(ruta_cacm, ruta_salida)
+# Output: documentos.txt Generado con 3204 documentos.
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption=Procesamiento de consultas]
+# Para consultas
+ruta_cacm = "cacm/query.text"
+ruta_salida = 'consultas.txt'
+procesar_cacm_all(ruta_cacm, ruta_salida)
+# Output: consultas.txt Generado con 64 documentos.
+\end{lstlisting}
+
+\subsection{Normalización y aplicación de Snowball Stemmer}
+Una vez estructurados los datos, se aplicó un proceso de limpieza y normalización que incluye:
+\begin{enumerate}
+    \item Tokenización por espacios en blanco
+    \item Eliminación de caracteres especiales y puntuación mediante expresiones regulares
+    \item Conversión a minúsculas
+    \item Aplicación de Snowball Stemmer para reducción morfológica
+\end{enumerate}
+
+\begin{lstlisting}[language=Python, caption=Limpieza y normalización de documentos]
+import re
+from nltk.stem.snowball import SnowballStemmer
+
+# Inicializar Snowball Stemmer
+stemmer = SnowballStemmer("english")
+
+archivo_nuevito = []
+with open("documentos.txt", "r", encoding="utf-8") as f:
+    archivo = f.readlines()
+    for i in archivo:
+        dato = i.split("|")
+        # Asegurarse de quitar espacios y saltos de línea al final
+        if len(dato) >= 3:
+            dato[2] = dato[2].rstrip(" \n")
+            
+            # Procesar título y texto
+            val_1 = dato[1].strip()
+            val_2 = dato[2].strip()
+
+            dato_1_procesando = val_1.split()
+            dato_2_procesando = val_2.split()
+
+            # Limpieza: quitar puntuación y convertir a minúsculas
+            dato_1_procesando = [re.sub(r"[^\w\s]", '', s).lower() 
+                                for s in dato_1_procesando]
+            dato_2_procesando = [re.sub(r"[^\w\s]", '', s).lower() 
+                                for s in dato_2_procesando]
+
+            # Aplicar Snowball Stemmer
+            dato_1_procesando = [stemmer.stem(word) 
+                                for word in dato_1_procesando]
+            dato_2_procesando = [stemmer.stem(word) 
+                                for word in dato_2_procesando]
+
+            # Reconstruir línea procesada
+            linea_procesada = f"{dato[0]}| {' '.join(dato_1_procesando)} | {' '.join(dato_2_procesando)}"
+            archivo_nuevito.append(linea_procesada)
+\end{lstlisting}
+
+\subsection{Guardado de archivos procesados}
+Finalmente, se escribieron los archivos procesados listos para indexación.
+
+\begin{lstlisting}[language=Python, caption=Escritura de documentos procesados]
+# Guardar documentos procesados
+with open("documento_procesado", "w", encoding="utf-8") as f:
+    for linea in archivo_nuevito:
+        f.write(linea + "\n")
+print("Archivo procesado creado mi patrón")
+\end{lstlisting}
+
+El mismo proceso se repitió para las consultas:
+
+\begin{lstlisting}[language=Python, caption=Procesamiento de consultas]
+# Procesar consultas de la misma manera
+archivo_nuevito = []
+with open("consultas.txt", "r", encoding="utf-8") as f:
+    archivo = f.readlines()
+    # ... mismo proceso de limpieza y stemming ...
+
+with open("consultas_procesado", "w", encoding="utf-8") as f:
+    for linea in archivo_nuevito:
+        f.write(linea + "\n")
+\end{lstlisting}
+
+\section{DISCUSIÓN Y RESULTADOS}
+El preprocesamiento de la colección CACM se completó exitosamente, generando cuatro archivos principales:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Archivo} & \textbf{Descripción} & \textbf{Cantidad} \\ \hline
+documentos.txt & Documentos estructurados & 3,204 docs \\ \hline
+documento\_procesado & Documentos normalizados & 3,204 docs \\ \hline
+consultas.txt & Consultas estructuradas & 64 consultas \\ \hline
+consultas\_procesado & Consultas normalizadas & 64 consultas \\ \hline
+\end{tabular}
+\caption{Archivos generados en el preprocesamiento}
+\end{table}
+
+\subsection{Ejemplo de transformación}
+
+\textbf{Texto original:}
+\begin{verbatim}
+1 | Preliminary Report-International Algebraic Language |
+\end{verbatim}
+
+\textbf{Texto procesado (con Snowball Stemmer):}
+\begin{verbatim}
+1 | | preliminari reportintern algebra languag
+\end{verbatim}
+
+\textbf{Consulta original:}
+\begin{verbatim}
+1 | | What articles exist which deal with TSS (Time Sharing
+System), an operating system for IBM computers
+\end{verbatim}
+
+\textbf{Consulta procesada:}
+\begin{verbatim}
+1 | | what articl exist which deal with tss time share
+system an oper system for ibm comput
+\end{verbatim}
+
+\subsection{Observaciones importantes}
+\begin{itemize}
+    \item \textbf{Snowball Stemmer:} Se utilizó exclusivamente Snowball Stemmer (Porter 2) por ser más preciso y eficiente que el Porter original. Se puede observar cómo términos como ``articles'' se reduce a ``articl'', ``sharing'' a ``share'', ``operating'' a ``oper'' y ``computers'' a ``comput''.
+    \item \textbf{Reducción de vocabulario:} El stemming reduce significativamente el tamaño del vocabulario al agrupar variantes morfológicas de una misma palabra (``computer'', ``computers'', ``computing'' $\rightarrow$ ``comput'').
+    \item \textbf{Pérdida de significado:} En algunos casos, el stemming agresivo puede generar raíces que no son palabras reales (``tss'' se mantiene igual, ``preliminari'' en lugar de ``preliminary''), lo cual es aceptable para sistemas de RI donde se busca coincidencia de raíces.
+    \item \textbf{Consistencia:} El mismo preprocesamiento se aplicó tanto a documentos como a consultas, garantizando que la normalización sea consistente para el proceso de búsqueda.
+\end{itemize}
+
+\section{CONCLUSIONES}
+Se logró implementar exitosamente un sistema completo de preprocesamiento para la colección CACM, transformando 3,204 documentos académicos y 64 consultas desde su formato original etiquetado a archivos estructurados y normalizados listos para indexación. El uso exclusivo del Snowball Stemmer demostró ser efectivo para la reducción morfológica de términos en inglés técnico.
+
+Las principales competencias desarrolladas incluyen:
+\begin{enumerate}
+    \item Manejo de formatos de datos especializados en recuperación de información.
+    \item Implementación de parsers para extraer información estructurada.
+    \item Aplicación práctica de técnicas de normalización léxica a gran escala.
+    \item Preparación de colecciones de prueba estándar para evaluación de sistemas de RI.
+\end{enumerate}
+
+Los archivos generados están listos para ser utilizados en las siguientes fases del proyecto, que incluirán la construcción de índices invertidos, implementación de modelos de recuperación (vectorial, booleano, probabilístico) y evaluación de efectividad mediante métricas como precisión, recall y F-measure usando los juicios de relevancia de CACM.
+
+\section{BIBLIOGRAFÍA}
+\begin{enumerate}
+    \item Fox, E. A. (1983). Extending the Boolean and Vector Space Models of Information Retrieval with p-Norm Queries and Multiple Concept Types. Cornell University.
+    \item Bird, S., Klein, E., \& Loper, E. (2009). Natural Language Processing with Python. O'Reilly Media.
+    \item Porter, M. F. (1980). An algorithm for suffix stripping. Program, 14(3), 130-137.
+    \item Snowball Stemmer. (s.f.). English Stemmer. Recuperado de https://snowballstem.org/algorithms/english/stemmer.html
+    \item CACM Collection. (s.f.). Communications of the ACM Collection. Recuperado de repositorios estándar de RI.
+    \item Salton, G., \& McGill, M. J. (1983). Introduction to Modern Information Retrieval. McGraw-Hill.
+\end{enumerate}
+
+\end{document}

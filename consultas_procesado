@@ -1,0 +1,64 @@
+1 |  | what articl exist which deal with tss time share system an oper system for ibm comput
+2 |  | i am interest in articl written either by priev or udo pooch
+3 |  | intermedi languag use in construct of multitarget compil tcoll
+4 |  | im interest in mechan for communic between disjoint process possibl but not exclus in a distribut environ i would rather see descript of complet mechan with or without implement as oppos to theoret work on the abstract problem remot procedur call and messagepass are exampl of my interest
+5 |  | id like paper on design and implement of edit interfac windowmanag command interpret etc the essenti issu are human interfac design with view on improv to user effici effect and satisfact
+6 |  | interest in articl on robot motion plan particular the geometr and combinatori aspect we are not interest in the dynam of arm motion
+7 |  | i am interest in distribut algorithm  concurr program in which process communic and synchron by use messag pass area of particular interest includ faulttoler and techniqu for understand the correct of these algorithm
+8 |  | address scheme for resourc in network resourc address in network oper system
+9 |  | secur consider in local network network oper system and distribut system
+10 |  | parallel languag languag for parallel comput
+11 |  | setl very high level languag
+12 |  | portabl oper system
+13 |  | code optim for space effici
+14 |  | find all discuss of optim implement of sort algorithm for databas manag applic
+15 |  | find all discuss of horizont microcod optim with special emphasi on optim of loop and global optim
+16 |  | find all descript of file handl in oper system base on multipl process and messag pass
+17 |  | optim of intermedi and machin code
+18 |  | languag and compil for parallel processor especi high horizont microcod machin code compact
+19 |  | parallel algorithm
+20 |  | graph theoret algorithm applic to spars matric
+21 |  | comput complex intract classcomplet reduct algorithm and effici
+22 |  | i am interest in hiddenlin and hiddensurfac algorithm for cylind toroid sphere and cone this is a rather special topic in comput graphic
+23 |  | distribut comput structur and algorithm
+24 |  | appli stochast process
+25 |  | perform evalu and model of comput system
+26 |  | concurr control mechan in oper system
+27 |  | memori manag aspect of oper system
+28 |  | any inform on packet radio network of particular interest are algorithm for packet rout and for deal with chang in network topographi i am not interest in the hardwar use in the network
+29 |  | numbertheoret algorithm especi involv prime number seri siev and chines remaind theorem
+30 |  | articl on text format system includ what you see is what you get system exampl tnroff scribe bravo
+31 |  | id like to find articl describ the use of singular valu decomposit in digit imag process applic includ find approxim to the origin imag and restor imag that are subject to nois an articl on the subject is hc andrew and cl patterson outer product expans and their use in digit imag process american mathemat month vol 82
+32 |  | id like to find articl describ graph algorithm that are base on the eigenvalu decomposit or singular valu decomposit of the ajac matrix for the graph im especi interest in any heurist algorithm for graph color and graph isomorph use this method
+33 |  | articl about the sensit of the eigenvalu decomposit of real matric in particular zeroon matric im especi interest in the separ of eigenspac correspond to distinct eigenvalu articl on the subject c davi and wm kahn the rotat of eigenvector by a permut siam j numer analysi vol 7 no 1 1970 gw stewart error bound for approxim invari subspac of close linear oper siam j numer analysi vol 8 no 4 1971
+34 |  | current interest in isol of root of polynomi there is an old articl by heindel le in j acm vol 18 533548 i would like to find more recent materi
+35 |  | probabilist algorithm especi those deal with algebra and symbol manipul some exampl rabiin probabilist algorithm on finit field siam waztch probabilist test of polynomi ident siam
+36 |  | fast algorithm for contextfre languag recognit or pars
+37 |  | articl describ the relationship between data type and concurr eg what is the type of a process when is a synchron attempt between two process type correct in a messagepass system is there any notion of the type of messagesi any way to check that the sender of the messag and the receiv are both treat the bit stream as some particular type
+38 |  | what is the type of a modul i dont want the entir literatur on abstract data type here but im not sure how to phrase this to avoid it im interest in question about how one can check that a modul match context in which it is use
+39 |  | what does type compat mean in languag that allow programm defin type you might want to restrict this to extens languag that allow definit of abstract data type or programmersuppli definit of oper like  
+40 |  | list all articl deal with data type in the follow languag pascal clu alphard russel ada algol 68 el1 list any other languag that are referenc frequent in paper on the above languag eg catch any languag with interest type structur that i might have miss
+41 |  | theori of distribut system and databas subtop of special interest includ reliabl and faulttoler in distribut system atom distribut transact synchron algorithm resourc alloc lower bound and model for asynchron parallel system also theori of communic process and protocol
+42 |  | comput perform evalu techniqu use pattern recognit and cluster
+43 |  | analysi and percept of shape by human and comput shape descript shape recognit by comput twodimension shape measur of circular shape match
+44 |  | textur analysi by comput digit textur analysi textur synthesi percept of textur
+45 |  | the use of oper research model to optim inform system perform this includ fine tune decis such as secondari index select file reorgan and distribut databas
+46 |  | the applic of fuzzi subset theori to cluster and inform retriev problem this includ perform evalu and automat index consider
+47 |  | the use of bayesian decis model to optim inform retriev system perform this includ stop rule to determin when a user should ceas scan the output of a retriev search
+48 |  | the use of comput scienc principl eg data structur numer method in generat optim eg linear program algorithm this includ issu of the khachian russian ellipsoid algorithm and complex of such algorithm
+49 |  | the role of inform retriev in knowledg base system ie expert system
+50 |  | parallel processor in inform retriev
+51 |  | parallel processor and page algorithm
+52 |  | model and simul in agricultur ecosystem
+53 |  | mathemat induct group theori integ modulo m probabl binomi coeffici binomi theorem homomorph morphism transit relat relat matrix
+54 |  | semant of program languag includ abstract specif of data type denot semant and proof of correct
+55 |  | anyth deal with star height of regular languag or regular express or regular event
+56 |  | articl relat the algebra theori of semigroup and monoid to the studi of automata and regular languag
+57 |  | abstract of articl j backus can program be liber from the von neumann style a function style and its algebra of program cacm 21 1978 613641 rade millo rj lipton aj per letter to acm forum cacm 22 1979 629630
+58 |  | algorithm or statist packag for anova regress use least squar or general linear model system design capabl statist formula are of interest student t test wilcoxon and sign test multivari and univari compon can be includ
+59 |  | dictionari construct and access method for fast retriev of word or lexic item or morpholog relat inform hash or index method are usual appli to english spell or natur languag problem
+60 |  | hardwar and softwar relat to databas manag system databas packag back end comput special associ hardwar with microcomput attach to disk head or thing like rap relat or network codasyl or hierarch model system like system r im adaba total etc
+61 |  | inform retriev articl by gerard salton or other about cluster bibliograph coupl use of citat or cocit the vector space model boolean search method use invert file feedback etc
+62 |  | result relat parallel complex theori both for pram and uniform circuit
+63 |  | algorithm for parallel comput and especi comparison between parallel and sequenti algorithm
+64 |  | list all articl on el1 and ecl el1 may be given as el1 i dont rememb how they did it
